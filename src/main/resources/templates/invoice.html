@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; font-size: 12px; color: #1a1a1a; padding: 36px 44px; }
+
+        /* ── TOP HEADER ── */
+        .top-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            padding-bottom: 20px; margin-bottom: 24px; border-bottom: 3px solid #1a3c6e;
+        }
+        .company-block { display: flex; align-items: center; gap: 12px; }
+        .company-logo { width: 60px; height: 60px; object-fit: contain; }
+        .company-name { font-size: 18px; font-weight: bold; color: #1a3c6e; letter-spacing: 0.5px; }
+        .company-meta { margin-top: 4px; font-size: 10px; color: #666; line-height: 1.7; }
+        .invoice-label { text-align: right; }
+        .invoice-title { font-size: 30px; font-weight: bold; color: #1a3c6e; letter-spacing: 2px; }
+        .invoice-meta-right { margin-top: 8px; font-size: 11px; color: #555; line-height: 1.7; text-align: right; }
+        .invoice-meta-right strong { color: #1a1a1a; }
+
+        /* ── ADDRESSES BAND ── */
+        .addresses { display: flex; gap: 0; margin-bottom: 24px; }
+        .address-box {
+            flex: 1; padding: 14px 16px;
+            border: 1px solid #dde3ee; border-radius: 4px;
+        }
+        .address-box + .address-box { margin-left: 12px; }
+        .address-label {
+            font-size: 9px; font-weight: bold; text-transform: uppercase;
+            letter-spacing: 1px; color: #1a3c6e; margin-bottom: 6px;
+        }
+        .address-name { font-size: 13px; font-weight: bold; color: #1a1a1a; margin-bottom: 4px; }
+        .address-line { font-size: 11px; color: #555; line-height: 1.7; }
+
+        /* ── ITEMS TABLE ── */
+        .items-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+        .items-table thead tr { background-color: #1a3c6e; }
+        .items-table thead th {
+            color: #ffffff; padding: 9px 11px; text-align: left;
+            font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px;
+        }
+        .items-table thead th.r { text-align: right; }
+        .items-table thead th.c { text-align: center; }
+        .items-table tbody tr:nth-child(even) { background-color: #f4f7fc; }
+        .items-table tbody tr:nth-child(odd) { background-color: #ffffff; }
+        .items-table tbody td { padding: 8px 11px; border-bottom: 1px solid #e8edf5; font-size: 12px; }
+        .items-table tbody td.r { text-align: right; }
+        .items-table tbody td.c { text-align: center; }
+        .items-table tfoot tr { background-color: #1a3c6e; }
+        .items-table tfoot td {
+            padding: 10px 11px; font-weight: bold; font-size: 13px;
+            color: #ffffff; text-align: right;
+        }
+        .items-table tfoot td.label { text-align: left; letter-spacing: 1px; text-transform: uppercase; font-size: 10px; }
+
+        /* ── PAYMENT SECTION ── */
+        .payment-section { margin-bottom: 20px; }
+        .section-title {
+            font-size: 9px; font-weight: bold; text-transform: uppercase;
+            letter-spacing: 1px; color: #1a3c6e; margin-bottom: 8px;
+        }
+        .payment-list { list-style: none; padding: 0; margin: 0; }
+        .payment-list li {
+            display: flex; align-items: center; gap: 8px;
+            padding: 7px 12px; margin-bottom: 4px;
+            background: #f4f7fc; border-left: 3px solid #1a3c6e;
+            border-radius: 0 4px 4px 0; font-size: 12px; color: #1a1a1a;
+        }
+        .pm-bullet {
+            width: 18px; height: 18px; background: #1a3c6e; color: white;
+            border-radius: 50%; font-size: 9px; font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ── NOTES ── */
+        .notes-box {
+            padding: 10px 14px; background: #fffbea;
+            border: 1px solid #e8d97a; border-radius: 4px;
+            font-size: 11px; color: #555; line-height: 1.6; margin-bottom: 20px;
+        }
+        .notes-box strong { color: #1a1a1a; }
+
+        /* ── FOOTER ── */
+        .footer { border-top: 1px solid #dde3ee; padding-top: 12px; text-align: center; font-size: 10px; color: #999; }
+    </style>
+</head>
+<body>
+
+<!-- TOP HEADER: company left, invoice label right -->
+<div class="top-header">
+    <div class="company-block">
+        <img th:if="${companyLogoBase64 != null and !#strings.isEmpty(companyLogoBase64)}"
+             th:src="'data:image/png;base64,' + ${companyLogoBase64}"
+             class="company-logo" alt="Logo"/>
+        <div>
+            <div class="company-name" th:text="${companyName}">OTTECH SOLUTIONS</div>
+            <div class="company-meta">
+                <span th:if="${companyPhone != null}" th:text="'Tel: ' + ${companyPhone}"></span><br th:if="${companyPhone != null}"/>
+                <span th:if="${companyEmail != null}" th:text="'Email: ' + ${companyEmail}"></span><br th:if="${companyEmail != null}"/>
+                <span th:if="${companyWebsite != null}" th:text="${companyWebsite}"></span><br th:if="${companyWebsite != null}"/>
+                <span th:if="${companyAddress != null}" th:text="${companyAddress}"></span><br th:if="${companyAddress != null}"/>
+                <span th:if="${companyTax != null}" th:text="'Tax/VAT: ' + ${companyTax}"></span>
+            </div>
+        </div>
+    </div>
+    <div class="invoice-label">
+        <div class="invoice-title">INVOICE</div>
+        <div class="invoice-meta-right">
+            <span th:if="${invoiceNumber != null}"><strong th:text="${invoiceNumber}"></strong><br/></span>
+            <span th:if="${invoiceDate != null}">Date: <strong th:text="${invoiceDate}"></strong><br/></span>
+            <span th:if="${dueDate != null}">Due: <strong th:text="${dueDate}"></strong></span>
+        </div>
+    </div>
+</div>
+
+<!-- ADDRESSES: from / to -->
+<div class="addresses"
+     th:if="${(companyAddress != null or companyEmail != null) or (clientName != null or clientAddress != null)}">
+    <div class="address-box"
+         th:if="${companyAddress != null or companyEmail != null or companyPhone != null}">
+        <div class="address-label">From</div>
+        <div class="address-name" th:text="${companyName}"></div>
+        <div class="address-line" th:if="${companyAddress != null}" th:text="${companyAddress}"></div>
+        <div class="address-line" th:if="${companyEmail != null}" th:text="${companyEmail}"></div>
+        <div class="address-line" th:if="${companyPhone != null}" th:text="${companyPhone}"></div>
+    </div>
+    <div class="address-box" th:if="${clientName != null or clientAddress != null or clientEmail != null}">
+        <div class="address-label">Bill To</div>
+        <div class="address-name" th:if="${clientName != null}" th:text="${clientName}"></div>
+        <div class="address-line" th:if="${clientAddress != null}" th:text="${clientAddress}"></div>
+        <div class="address-line" th:if="${clientEmail != null}" th:text="${clientEmail}"></div>
+        <div class="address-line" th:if="${clientPhone != null}" th:text="${clientPhone}"></div>
+    </div>
+</div>
+
+<!-- LINE ITEMS -->
+<table class="items-table">
+    <thead>
+    <tr>
+        <th style="width:5%" class="c">#</th>
+        <th style="width:43%">Description</th>
+        <th class="r" style="width:10%">Qty</th>
+        <th class="r" style="width:18%">Unit Price</th>
+        <th class="r" style="width:18%">Amount</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item, stat : ${particulars}">
+        <td class="c" th:text="${stat.index + 1}"></td>
+        <td th:text="${item}"></td>
+        <td class="r" th:text="${quantities[stat.index]}"></td>
+        <td class="r" th:text="${currency + ' ' + #numbers.formatDecimal(prices[stat.index], 1, 2)}"></td>
+        <td class="r" th:text="${currency + ' ' + #numbers.formatDecimal(lineTotals[stat.index], 1, 2)}"></td>
+    </tr>
+    </tbody>
+    <tfoot>
+    <tr>
+        <td colspan="4" class="label">Total</td>
+        <td th:text="${currency + ' ' + #numbers.formatDecimal(grandTotal, 1, 2)}"></td>
+    </tr>
+    </tfoot>
+</table>
+
+<!-- PAYMENT METHODS -->
+<div class="payment-section" th:if="${paymentMethods != null and !paymentMethods.isEmpty()}">
+    <div class="section-title">Payment Method(s)</div>
+    <ul class="payment-list">
+        <li th:each="method, stat : ${paymentMethods}">
+            <span class="pm-bullet" th:text="${stat.index + 1}"></span>
+            <span th:text="${method}"></span>
+        </li>
+    </ul>
+</div>
+
+<!-- NOTES -->
+<div class="notes-box" th:if="${notes != null and !#strings.isEmpty(notes)}">
+    <strong>Note: </strong><span th:text="${notes}"></span>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <span th:text="${companyName}"></span> &#x2014; Thank you for your business.
+</div>
+
+</body>
+</html>
